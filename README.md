@@ -1,6 +1,6 @@
 # Squirrel website
 
-The project website for [Squirrel](https://github.com/SquirrelScreenshot/squirrel), and the source of its showcase video.
+The project website for [Squirrel](https://github.com/SquirrelScreenshot/squirrel), live at **https://squirrel.abdullahcxd.org**, and the source of its showcase video.
 
 It's plain HTML, CSS and a little JavaScript in `public/`, served by a Cloudflare Worker with static assets. There's no Worker script and no build step.
 
