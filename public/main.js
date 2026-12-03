@@ -37,7 +37,7 @@ if (stage) {
     const dpr = window.devicePixelRatio || 1;
     const size = document.createElement("strong");
     size.textContent = `${Math.round(b.w * dpr)} × ${Math.round(b.h * dpr)} pixels.`;
-    result.replaceChildren(size, " In the app, that area's link would already be on your clipboard.");
+    result.replaceChildren(size, " In the app, that area would already be on your clipboard.");
   });
   stage.addEventListener("pointercancel", reset);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") reset(); });
