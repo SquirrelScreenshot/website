@@ -45,6 +45,8 @@ ffmpeg -i showcase.mp4 -vf "fps=15,scale=800:-1:flags=lanczos,split[a][b];[a]pal
 ffmpeg -ss 3.2 -i showcase.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 4 showcase-poster.jpg
 ```
 
+`npm run deploy` stamps each media link with a hash of the file (`showcase.mp4?v=…`), so visitors get a re-rendered video at once even though media is cached for a week. Run `npm run version-media` if you commit new media without deploying.
+
 Copy `showcase.gif` to `docs/` in the `squirrel` repo and to `profile/` in the `.github` repo when it changes. Remotion is free for individuals and teams of up to three; larger companies need a [license](https://www.remotion.dev/license).
 
 ## License
