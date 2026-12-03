@@ -2,7 +2,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Chart, CHART_BOX } from "./Chart";
 import { C, FONT, tween } from "./theme";
 
-const LINK = "https://squirrel.example/i/dL4Bhi_A8Iyd_-09";
+const LINK = "https://sqrl.abdullahcxd.org/i/dL4Bhi_A8Iyd_-09";
 
 // A plain chat window: the copied link is pasted, sent, and unfurls into a preview of the capture.
 export const ShareScene: React.FC = () => {
