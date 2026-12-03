@@ -28,13 +28,13 @@ Or let GitHub Actions deploy every push to `main`: add `CLOUDFLARE_API_TOKEN` (a
 
 ## The showcase video
 
-`video/` is a [Remotion](https://www.remotion.dev) project that animates the app: capture, share, and the link preview. It's drawn from code, so it never shows a real desktop.
+`video/` is a [Remotion](https://www.remotion.dev) project that animates the three steps (shortcut, drag, clipboard) and sharing a link. It's drawn from code, so it never shows a real desktop.
 
 ```sh
 cd video
 npm install
 npx remotion studio                      # preview and edit
-npx remotion render Showcase ../public/media/showcase.mp4 --codec=h264 --crf=24
+npx remotion render Showcase ../public/media/showcase.mp4 --codec=h264 --crf=22
 ```
 
 The README GIF and poster frame are made from the MP4 with ffmpeg:
@@ -42,7 +42,7 @@ The README GIF and poster frame are made from the MP4 with ffmpeg:
 ```sh
 cd public/media
 ffmpeg -i showcase.mp4 -vf "fps=15,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" showcase.gif
-ffmpeg -ss 3.2 -i showcase.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 4 showcase-poster.jpg
+ffmpeg -ss 3.8 -i showcase.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 showcase-poster.jpg
 ```
 
 `npm run deploy` stamps each media link with a hash of the file (`showcase.mp4?v=…`), so visitors get a re-rendered video at once even though media is cached for a week. Run `npm run version-media` if you commit new media without deploying.
