@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squirrel: screenshots, stashed</title>
+<meta name="description" content="A tiny, fast screenshot tool for Windows. Press Ctrl+Shift+S, drag, and the link is on your clipboard. Free, open source and self-hostable.">
+<meta name="theme-color" content="#1f3a2b">
+<meta property="og:title" content="Squirrel">
+<meta property="og:description" content="Press Ctrl+Shift+S, drag, and the link is on your clipboard. Free, open source and self-hostable.">
+<meta property="og:image" content="/media/showcase-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Squirrel</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#self-host">Self-host</a>
+    <a href="https://github.com/SquirrelScreenshot">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Screenshots, stashed.</h1>
+      <p class="lead">Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, drag over what you want to share, and its link is on your clipboard. That's the whole app.</p>
+      <p class="actions">
+        <a class="button" href="/download">Download for Windows</a>
+        <a class="button quiet" href="https://github.com/SquirrelScreenshot/squirrel">Source on GitHub</a>
+      </p>
+      <p class="small">Windows 10 and 11. About 3 MB, no admin rights needed.</p>
+    </div>
+    <figure class="marquee hero-video">
+      <video src="/media/showcase.mp4" poster="/media/showcase-poster.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Squirrel capturing part of a chart, then the link unfurling in a chat"></video>
+      <i></i><i></i><i></i><i></i>
+    </figure>
+  </section>
+
+  <section class="try" id="how" aria-labelledby="try-title">
+    <h2 id="try-title">Try the selection</h2>
+    <p>This is how capturing feels. Drag anywhere in the box below; press <kbd>Esc</kbd> to start over.</p>
+    <div class="stage" data-stage>
+      <div class="window" aria-hidden="true">
+        <div class="window-bar">Weekly review</div>
+        <div class="chart">
+          <strong>Signups this week</strong>
+          <span>+18% on last week</span>
+          <div class="bars"><b></b><b></b><b></b><b></b><b class="peak"></b><b></b><b></b></div>
+        </div>
+        <div class="notes"><strong>Notes</strong>Friday's launch post did most of the work.</div>
+      </div>
+      <div class="selection" data-selection hidden><i></i><i></i><i></i><i></i></div>
+      <p class="hint" data-hint>Drag to select</p>
+    </div>
+    <p class="result" data-result aria-live="polite"></p>
+  </section>
+
+  <section class="facts" aria-label="Details">
+    <div>
+      <h3>Sharp</h3>
+      <p>Captures at your screen's real resolution and saves lossless PNGs, so text in a screenshot stays as crisp as it was on screen.</p>
+    </div>
+    <div>
+      <h3>Light</h3>
+      <p>A native 3 MB app that waits in the system tray using about 15 MB of memory. Nothing runs in a browser behind the scenes.</p>
+    </div>
+    <div>
+      <h3>Yours to delete</h3>
+      <p>Every upload comes with a private delete token. <em>Delete last upload</em> in the tray menu takes it off the server.</p>
+    </div>
+    <div>
+      <h3>Nothing extra in the file</h3>
+      <p>The server rebuilds each image from its pixels alone, dropping hidden metadata such as location data before anything is stored.</p>
+    </div>
+    <div>
+      <h3>Links that unfurl</h3>
+      <p>Paste a link into Discord, Slack or X and it shows the screenshot itself, not a bare address.</p>
+    </div>
+    <div>
+      <h3>Never sent in the clear</h3>
+      <p>The app only uploads over HTTPS. Plain HTTP is allowed for localhost and nothing else.</p>
+    </div>
+  </section>
+
+  <section class="host" id="self-host" aria-labelledby="host-title">
+    <div>
+      <h2 id="host-title">Run your own server</h2>
+      <p>The app uploads to a public server out of the box. If you'd rather keep your screenshots on your own machine or domain, the server is one container.</p>
+      <p>Set <code>UPLOAD_KEY</code> to make it private, or leave it empty and let anyone with the app use it, with per-address rate limits.</p>
+      <p><a href="https://github.com/SquirrelScreenshot/squirrel-server">Server documentation</a></p>
+    </div>
+    <div class="snippets">
+      <div class="snippet">
+        <div class="snippet-head"><span>Start the server</span><button type="button" data-copy="run">Copy</button></div>
+        <pre id="run">docker run -d -p 3000:3000 -v squirrel-data:/data \
+  ghcr.io/squirrelscreenshot/squirrel-server</pre>
+      </div>
+      <div class="snippet">
+        <div class="snippet-head"><span>Point the app at it, in settings.json</span><button type="button" data-copy="settings">Copy</button></div>
+        <pre id="settings">"server": "https://shots.your-domain.com"</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="/favicon.svg" alt="" width="20" height="20">
+  <p>Squirrel is free and MIT licensed. <a href="https://github.com/SquirrelScreenshot/squirrel">App</a>, <a href="https://github.com/SquirrelScreenshot/squirrel-server">server</a> and <a href="https://github.com/SquirrelScreenshot/website">this website</a> are on GitHub.</p>
+</footer>
+</body>
+</html>

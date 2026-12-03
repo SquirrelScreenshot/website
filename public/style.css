@@ -1,0 +1,97 @@
+/* Same palette and marquee motif as the Squirrel app and server pages. */
+:root {
+  --pine: #1f3a2b; --pine-deep: #19311f; --needle: #2d5240; --lichen: #e4ead4; --moss: #a9bb94;
+  --russet: #e06c22; --ink: #1d2329;
+  --x: clamp(1.25rem, 5vw, 5rem);
+  --max: 76rem;
+}
+* { box-sizing: border-box; }
+html { background: var(--pine); color: var(--lichen); font: 400 1.0625rem/1.6 "Segoe UI Variable Text", "SF Pro Text", system-ui, sans-serif; scroll-behavior: smooth; }
+body { margin: 0; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(2.75rem, 6.5vw, 5.25rem); font-weight: 800; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 750; letter-spacing: -.02em; margin-bottom: .75rem; }
+h3 { font-size: 1.15rem; font-weight: 650; margin-bottom: .35rem; }
+p { margin: 0 0 1rem; max-width: 36em; }
+a { color: var(--lichen); text-decoration-color: var(--russet); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 2px solid var(--russet); outline-offset: 3px; border-radius: 2px; }
+kbd { font: inherit; font-weight: 650; padding: 0 .35em; border: 1px solid var(--moss); border-radius: 4px; white-space: nowrap; }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+main, .top, footer { max-width: var(--max); margin-inline: auto; padding-inline: var(--x); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 750; font-size: 1.2rem; text-decoration: none; }
+.top nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+.top nav a { text-decoration: none; color: var(--moss); }
+.top nav a:hover { color: var(--lichen); }
+
+/* A selection, as the app draws it: russet border with square corner handles. */
+.marquee { position: relative; margin: 0; border: 2px solid var(--russet); }
+.marquee > i, .selection > i { position: absolute; width: 10px; height: 10px; background: var(--russet); translate: -6px -6px; }
+.marquee > i:nth-of-type(1), .selection > i:nth-of-type(1) { top: 0; left: 0; }
+.marquee > i:nth-of-type(2), .selection > i:nth-of-type(2) { top: 0; left: 100%; }
+.marquee > i:nth-of-type(3), .selection > i:nth-of-type(3) { top: 100%; left: 0; }
+.marquee > i:nth-of-type(4), .selection > i:nth-of-type(4) { top: 100%; left: 100%; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2rem, 7vh, 5rem) clamp(4rem, 10vh, 7rem); }
+.lead { font-size: 1.25rem; margin-top: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.75rem 1rem; }
+.button { display: inline-block; padding: .8rem 1.3rem; background: var(--russet); color: #1a0d04; font-weight: 700; text-decoration: none; border-radius: 6px; }
+.button:hover { color: #1a0d04; background: #f07a2e; }
+.button.quiet { background: transparent; color: var(--lichen); box-shadow: inset 0 0 0 2px var(--needle); }
+.button.quiet:hover { box-shadow: inset 0 0 0 2px var(--moss); }
+.small { font-size: .9rem; color: var(--moss); }
+.hero-video { animation: drag .9s cubic-bezier(.2, .7, .2, 1) .2s both; }
+.hero-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--pine-deep); }
+@keyframes drag { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(-10px); } }
+
+/* Try it: a little desktop to drag over. */
+.try { padding-block: clamp(3rem, 8vh, 5rem); border-top: 1px solid var(--needle); }
+.stage { position: relative; overflow: hidden; height: clamp(18rem, 42vw, 26rem); margin-top: 1.5rem; border-radius: 10px; background: linear-gradient(160deg, #c3d0d6, #8ea2ac); cursor: crosshair; touch-action: none; user-select: none; }
+.window { position: absolute; inset: 12% 8% auto 8%; height: 72%; background: #f7f8f9; border-radius: 10px; box-shadow: 0 20px 50px rgba(10, 20, 30, .3); color: var(--ink); display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: auto 1fr; overflow: hidden; }
+.window-bar { grid-column: 1 / -1; padding: .5rem 1rem; background: #e9edf0; font-size: .85rem; color: #39424a; }
+.chart { padding: 1rem 1.25rem; display: flex; flex-direction: column; min-height: 0; }
+.chart span { font-size: .85rem; color: #5c6670; }
+.bars { flex: 1; display: flex; align-items: flex-end; gap: 6%; margin-top: .75rem; border-bottom: 2px solid #d5dbe0; }
+.bars b { flex: 1; height: calc(var(--v) * 100%); background: #9db8d2; border-radius: 4px 4px 0 0; }
+.bars b.peak { background: #3c6e9e; }
+/* Bar heights live here, not in style="" attributes, which the CSP blocks. */
+.bars b:nth-child(1) { --v: .42; } .bars b:nth-child(2) { --v: .55; } .bars b:nth-child(3) { --v: .48; } .bars b:nth-child(4) { --v: .71; }
+.bars b:nth-child(5) { --v: .93; } .bars b:nth-child(6) { --v: .62; } .bars b:nth-child(7) { --v: .38; }
+.notes { padding: 1rem 1.25rem; font-size: .9rem; color: #39424a; }
+.notes strong { display: block; color: var(--ink); margin-bottom: .3rem; }
+.selection { position: absolute; border: 2px solid var(--russet); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .45); pointer-events: none; }
+.hint { position: absolute; inset: auto 0 1rem; margin: 0 auto; width: fit-content; padding: .3rem .8rem; border-radius: 99px; background: rgba(22, 30, 36, .8); color: #e8ecef; font-size: .9rem; pointer-events: none; }
+.result { min-height: 1.6em; margin-top: 1rem; color: var(--moss); }
+.result strong { color: var(--lichen); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.25rem 3.5rem; padding-block: clamp(3rem, 8vh, 5rem); border-top: 1px solid var(--needle); }
+.facts p { color: var(--moss); margin: 0; }
+.facts em { font-style: normal; color: var(--lichen); }
+
+.host { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(3rem, 8vh, 5rem); border-top: 1px solid var(--needle); }
+.host p { color: var(--moss); }
+.host code { color: var(--lichen); }
+.snippets { display: grid; gap: 1.25rem; align-content: start; }
+.snippet { background: var(--pine-deep); border: 1px solid var(--needle); border-radius: 8px; overflow: hidden; }
+.snippet-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem .6rem .5rem 1rem; border-bottom: 1px solid var(--needle); font-size: .9rem; color: var(--moss); }
+.snippet button { font: inherit; font-size: .85rem; color: var(--lichen); background: none; border: 1px solid var(--needle); border-radius: 5px; padding: .25rem .7rem; cursor: pointer; }
+.snippet button:hover { border-color: var(--moss); }
+.snippet pre { margin: 0; padding: 1rem; overflow-x: auto; font: .9rem/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--lichen); }
+
+footer { display: flex; align-items: center; gap: .75rem; padding-block: 0 3rem; font-size: .9rem; color: var(--moss); }
+main > section:last-child { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--needle); }
+footer p { margin: 0; }
+
+.lost .marquee { aspect-ratio: 16 / 10; }
+.empty { background: repeating-linear-gradient(45deg, transparent 0 12px, var(--needle) 12px 14px); }
+
+@media (max-width: 52rem) {
+  .hero, .host { grid-template-columns: minmax(0, 1fr); } /* minmax(0, …) so wide code lines scroll instead of widening the page */
+  .top nav a:not(:last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-video { animation: none; }
+}
